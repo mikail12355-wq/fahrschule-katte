@@ -573,51 +573,27 @@ ul { list-style: none; }
 .theory__day-name { display: block; font-weight: 700; font-size: 15px; color: var(--clr-primary); margin-bottom: 6px; }
 .theory__day-time { display: block; font-size: 22px; font-weight: 800; color: var(--clr-dark); }
 
-.theory__table-wrap {
+.theory__calendar-cta {
   background: var(--clr-white);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: 40px 36px;
   box-shadow: var(--shadow);
   border: 1px solid rgba(26,86,219,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
-.theory__table-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--clr-primary);
-  padding: 18px 24px 14px;
-  border-bottom: 1px solid var(--clr-border);
-}
-.theory__table {
-  width: 100%;
-  border-collapse: collapse;
-}
-.theory__table thead tr { background: var(--clr-dark); }
-.theory__table th {
-  text-align: left;
-  padding: 12px 24px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.55);
-}
-.theory__table td {
-  padding: 13px 24px;
-  font-size: 14px;
-  border-bottom: 1px solid var(--clr-border);
+.theory__calendar-icon { font-size: 40px; }
+.theory__calendar-title {
+  font-size: 20px;
+  font-weight: 800;
   color: var(--clr-dark);
 }
-.theory__table td:first-child { font-weight: 600; color: var(--clr-primary); }
-.theory__table tr:last-child td { border-bottom: none; }
-.theory__table tbody tr:hover { background: var(--clr-primary-light); }
-.theory__table-note {
-  font-size: 12px;
+.theory__calendar-desc {
+  font-size: 15px;
   color: var(--clr-mid);
-  padding: 12px 24px;
-  border-top: 1px solid var(--clr-border);
-  background: var(--clr-light);
+  line-height: 1.6;
 }
 
 /* =====================
