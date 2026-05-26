@@ -6,21 +6,22 @@ window.addEventListener('scroll', () => {
 
 // Mobile menu
 const burger = document.getElementById('burger');
-const navLinks = document.getElementById('navLinks');
+const navMobile = document.getElementById('navMobile');
+
+function closeMenu() {
+  navMobile.classList.remove('open');
+  burger.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
 burger.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
+  const isOpen = navMobile.classList.toggle('open');
   burger.classList.toggle('open', isOpen);
-  burger.setAttribute('aria-expanded', isOpen);
   document.body.style.overflow = isOpen ? 'hidden' : '';
 });
 
-// Close menu on link click
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    burger.classList.remove('open');
-    document.body.style.overflow = '';
-  });
+navMobile.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
 });
 
 // Active nav link on scroll
