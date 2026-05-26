@@ -193,8 +193,10 @@ ul { list-style: none; }
   background: none;
   border: none;
   cursor: pointer;
-  padding: 6px;
+  padding: 8px;
   margin-left: auto;
+  position: relative;
+  z-index: 101;
 }
 .nav__burger span {
   display: block;
@@ -203,7 +205,11 @@ ul { list-style: none; }
   background: var(--clr-dark);
   border-radius: 2px;
   transition: all .3s;
+  transform-origin: center;
 }
+.nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* =====================
    HERO
@@ -827,11 +833,35 @@ ul { list-style: none; }
 @media (max-width: 768px) {
   :root { --nav-h: 64px; }
   .section { padding: 72px 0; }
-  .nav__links { display: none; flex-direction: column; gap: 4px; position: fixed; top: var(--nav-h); left: 0; right: 0; background: var(--clr-white); padding: 20px 24px 24px; border-bottom: 1px solid var(--clr-border); box-shadow: var(--shadow-lg); }
-  .nav__links.open { display: flex; }
-  .nav__link { font-size: 16px; padding: 12px 16px; border-radius: 8px; }
-  .nav__link--cta { text-align: center; margin-top: 4px; }
   .nav__burger { display: flex; }
+  .nav__links {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    position: fixed;
+    top: var(--nav-h); left: 0; right: 0; bottom: 0;
+    background: var(--clr-white);
+    padding: 24px 20px 32px;
+    overflow-y: auto;
+    z-index: 99;
+  }
+  .nav__links.open { display: flex; }
+  .nav__link {
+    font-size: 17px;
+    font-weight: 500;
+    padding: 14px 18px;
+    border-radius: 10px;
+    color: var(--clr-dark);
+    text-align: left;
+  }
+  .nav__link:hover { background: var(--clr-primary-light); color: var(--clr-primary); }
+  .nav__link--cta {
+    margin-top: 8px;
+    text-align: center;
+    padding: 16px 18px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
   .hero__actions { flex-direction: column; }
   .hero__stats {
     display: grid;
